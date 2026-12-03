@@ -12,6 +12,7 @@ if ! gem list foreman -i --silent; then
 fi
 
 # Default to port 3000 if not specified
+[ -z "$PORT" ] && [ -f .env.local ] && PORT=$(sed -n "s/^PORT *= *//p" .env.local | tail -n 1)
 export PORT="${PORT:-3000}"
 
 # Let the debug gem allow remote connections,

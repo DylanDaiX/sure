@@ -627,6 +627,8 @@ class Provider::YahooFinance < Provider
       "XOSL" => { yahoo_suffix: ".OL", default_currency: "NOK" },
       "XWBO" => { yahoo_suffix: ".VI", default_currency: "EUR" }, # Vienna
       "XHKG" => { yahoo_suffix: ".HK", default_currency: "HKD" }, # Hong Kong (Yahoo uses 4-digit codes, e.g. 0382.HK)
+      "XSHG" => { yahoo_suffix: ".SS", default_currency: "CNY" }, # Shanghai
+      "XSHE" => { yahoo_suffix: ".SZ", default_currency: "CNY" }, # Shenzhen
       # Canada. Yahoo writes share classes and units with a dash, not a dot:
       # CSH.UN is CSH-UN.TO and CCL.B is CCL-B.TO.
       "XTSE" => { yahoo_suffix: ".TO", default_currency: "CAD", share_class_separator: "-" }, # Toronto
