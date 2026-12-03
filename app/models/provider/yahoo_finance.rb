@@ -626,6 +626,7 @@ class Provider::YahooFinance < Provider
       "XHEL" => { yahoo_suffix: ".HE", default_currency: "EUR" },
       "XOSL" => { yahoo_suffix: ".OL", default_currency: "NOK" },
       "XWBO" => { yahoo_suffix: ".VI", default_currency: "EUR" }, # Vienna
+      "XHKG" => { yahoo_suffix: ".HK", default_currency: "HKD" }, # Hong Kong (Yahoo uses 4-digit codes, e.g. 0382.HK)
       # Canada. Yahoo writes share classes and units with a dash, not a dot:
       # CSH.UN is CSH-UN.TO and CCL.B is CCL-B.TO.
       "XTSE" => { yahoo_suffix: ".TO", default_currency: "CAD", share_class_separator: "-" }, # Toronto
@@ -1024,8 +1025,10 @@ class Provider::YahooFinance < Provider
       end
     end
 
+    # YAHOO_FINANCE_USER_AGENT pins one value: Yahoo can 429 the full browser
+    # strings above while accepting a plain one from the same IP.
     def random_user_agent
-      USER_AGENTS.sample
+      ENV["YAHOO_FINANCE_USER_AGENT"].presence || USER_AGENTS.sample
     end
 
     def max_retries
