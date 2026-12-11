@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+# Run Sure in production mode locally (web on 127.0.0.1 + Sidekiq).
+# Env: .env.production.local first (wins), then .env.local.
+# Any extra args run instead of foreman, e.g.  bin/prod bin/rails console
+set -e
+cd "$(dirname "$0")/.."
+
+[ -f .env.production.local ] || { echo "Missing .env.production.local"; exit 1; }
+
+if [ "$#" -gt 0 ]; then
+  exec bundle exec dotenv -f .env.production.local,.env.local "$@"
+fi
+exec bundle exec dotenv -f .env.production.local,.env.local foreman start -f Procfile.prod
